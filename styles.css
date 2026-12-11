@@ -98,7 +98,6 @@
 .status-bar .shin-foldbar-btn[data-tip]:hover::after { opacity: 1; transform: translateY(0); }
 .status-bar .shin-foldbar-btn[data-tip]:hover::before { opacity: 1; transform: translateY(0); }
 
-.status-bar .shin-foldbar-btn.shin-foldbar-dim { color: var(--text-faint); }
 
 .status-bar .shin-foldbar-pop .shin-foldbar-btn[data-tip]::after {
   bottom: auto; right: calc(100% + 10px); left: auto; top: 50%;
@@ -116,7 +115,15 @@
   transform: translateY(-50%) translateX(0);
 }
 .status-bar .shin-foldbar-btn:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+
+.status-bar .shin-foldbar-btn.shin-foldbar-na,
+.status-bar .shin-foldbar-btn.shin-foldbar-na:hover { color: var(--text-faint); background: transparent; cursor: default; }
+
+.status-bar .shin-foldbar-btn.shin-foldbar-menu-open[data-tip]::after,
+.status-bar .shin-foldbar-btn.shin-foldbar-menu-open[data-tip]::before { content: none; }
 .status-bar .shin-foldbar-more-wrap { position: relative; display: inline-flex; padding-top: 6px; margin-top: -6px; transform: translateY(var(--shin-foldbar-more-y)); }
+
+.status-bar .shin-foldbar-more[data-tip]::after { right: 0; }
 .status-bar .shin-foldbar-pop {
   position: absolute; bottom: calc(100% + var(--shin-foldbar-pop-gap)); right: var(--shin-foldbar-pop-right);
   display: none; flex-direction: column; align-items: center; gap: var(--shin-foldbar-pop-gap-y);
