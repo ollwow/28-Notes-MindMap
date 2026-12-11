@@ -502,3 +502,14 @@ body.theme-dark {
 
 .shin-palette-modal .setting-item { align-items: center; }
 .shin-palette-modal .modal-title { margin-bottom: var(--size-4-3, 12px); }
+
+
+body.shin-mm-fullscreen .workspace-tabs.mod-top .workspace-tab-header-container,
+body.shin-mm-fullscreen .workspace-tabs.mod-top .workspace-tab-header-container-inner,
+body.shin-mm-fullscreen .workspace-ribbon,
+body.shin-mm-fullscreen .status-bar { display: none !important; }
+
+body.shin-mm-fullscreen .titlebar { display: none !important; }
+.shin-mm-fs-leaf .view-header { display: none !important; }
+
+
