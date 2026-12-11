@@ -1588,6 +1588,25 @@ body.shin-mm-fullscreen .status-bar:hover { opacity: 1; }
 
 body.shin-mm-fullscreen .titlebar { display: none !important; }
 
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken {
+  -webkit-app-region: drag;
+  user-select: none;   
+}
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken a,
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken button,
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken input,
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken .clickable-icon,
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken .c-seg,
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken #shin-mm-nav,
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken .view-actions {
+  -webkit-app-region: no-drag;
+}
+
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken .c-seg.is-editing,
+body.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .shin-mm-header-taken input {
+  user-select: text;
+}
+
 
 body.shin-mm-fs-noanim *,
 body.shin-mm-fs-noanim *::before,
@@ -1729,4 +1748,26 @@ body.shin-mm-fs-noanim *::after {
   background-color: var(--nav-item-background-active);
   color: var(--nav-item-color-active);
   border-radius: var(--radius-s, 4px);
+}
+
+
+.shin-ai-panel { padding: 12px 14px 24px; }
+.shin-ai-sec { margin-bottom: 20px; }
+.shin-ai-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.shin-ai-sel {
+  font-size: 13px; line-height: 1.6; color: var(--text-normal);
+  background: var(--background-secondary); border-radius: 6px; padding: 8px 10px;
+  word-break: break-word;
+}
+.shin-ai-row { display: flex; gap: 8px; margin-top: 8px; }
+.shin-ai-warn { font-size: 12px; color: var(--text-warning); margin-top: 6px; }
+.shin-ai-draft {
+  font-size: 13px; line-height: 1.9; color: var(--text-normal);
+  background: var(--background-secondary); border-radius: 6px; padding: 8px 10px;
+  word-break: break-word;
+}
+.shin-ai-note {
+  font-size: 12px; line-height: 1.6; color: var(--text-faint);
+  margin-top: 24px; padding-top: 12px;
+  border-top: 1px solid var(--background-modifier-border);
 }
