@@ -6,8 +6,7 @@
   
   --shin-mindmap-badge-text: "28 Notes";          
   --shin-mindmap-badge-color: #090909;            
-  --shin-file-badge-size: 9px;                    
-  --shin-file-badge-weight: 600;                  
+  --shin-file-badge-size: 9px;                      --shin-file-badge-weight: 600;                  
   --shin-file-badge-stroke: 0.3px;                
   --shin-file-badge-opacity: 0.3;                   
   --shin-file-badge-opacity-hover: 0.6;             
@@ -33,8 +32,48 @@
 
 
 
+:root {
+  --shin-settings-row-pad-y: 20px;   
+  --shin-settings-row-pad-x: 20px;   
+  --shin-settings-group-gap: 24px;   
+  --shin-settings-heading-gap: 16px; 
+  --shin-morepanel-row-pad-y: 12px;  
+  --shin-addpanel-row-pad-y: 12px;   
+  --shin-uipage-desc-gap: 16px;       
+}
+
+.shin-settings {
+  --setting-items-padding-y: var(--shin-settings-row-pad-y);
+  --setting-items-padding-x: var(--shin-settings-row-pad-x);
+}
+
+.setting-item.shin-morepanel-row { --setting-items-padding-y: var(--shin-morepanel-row-pad-y); }
+
+.setting-item.shin-addpanel-row { --setting-items-padding-y: var(--shin-addpanel-row-pad-y); }
+
+.setting-item.mod-navigable:has(+ .setting-item.mod-navigable) .setting-item-description,
+.setting-item.mod-navigable + .setting-item.mod-navigable .setting-item-description {
+  padding-top: var(--shin-uipage-desc-gap);
+}
+
+.shin-settings .setting-group + .setting-group { margin-top: var(--shin-settings-group-gap); }
+.shin-settings .setting-group .setting-item-heading { margin-bottom: var(--shin-settings-heading-gap); }
+
+
+
 .shin-settings .setting-item { align-items: center; }
 .shin-settings .setting-item-control { align-items: center; }
+
+
+
+.setting-item-name.shin-row-dim { color: var(--text-faint); opacity: .75; }
+.setting-item-name.shin-row-dim-accent { color: var(--text-accent); opacity: .45; }
+
+
+.shin-sponsor-modal { text-align: center; }
+.shin-sponsor-qr { max-width: 260px; border-radius: 8px; display: block; margin: 0 auto; }
+.shin-sponsor-missing { color: var(--text-muted); padding: 12px 0; }
+.shin-sponsor-thanks { margin-top: 12px; color: var(--text-muted); font-size: var(--font-ui-small); }
 
 
 .workspace-leaf-content[data-type="28notes-mindmap"] .view-content {
@@ -438,3 +477,21 @@
 .shin-hist-item:hover .shin-hist-more { color: var(--text-muted); }
 .shin-hist-more:hover { color: var(--text-normal); } 
 .shin-hist-more .svg-icon { width: 15px; height: 15px; }
+
+
+body.theme-dark {
+  --shin-mindmap-badge-color: #9aa1a9;   
+  --shin-file-badge-color: #9aa1a9;      
+  --shin-badge-icon-url: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M22.5927%2012.0147C22.5927%2014.7781%2020.3465%2017.0243%2017.5822%2017.0243C16.9523%2017.0243%2016.3492%2016.9076%2015.7959%2016.6896C16.3153%2016.4964%2016.7913%2016.215%2017.2092%2015.8661C17.3318%2015.8789%2017.4563%2015.885%2017.5822%2015.885C19.7207%2015.885%2021.4534%2014.1523%2021.4534%2012.0147C21.4534%209.87707%2019.7207%208.14348%2017.5822%208.14348C17.457%208.14348%2017.3332%208.14943%2017.2114%208.16221C16.793%207.81182%2016.3162%207.52923%2015.7959%207.33536C16.3492%207.11699%2016.9523%207%2017.5822%207C20.3465%207%2022.5927%209.25128%2022.5927%2012.0147Z%22%20fill%3D%22%239aa1a9%22%2F%3E%3Cpath%20d%3D%22M14.0096%2017.0243C16.773%2017.0243%2019.0192%2014.7781%2019.0192%2012.0147C19.0192%209.25128%2016.773%207%2014.0096%207C11.2462%207%209%209.25128%209%2012.0147C9%2014.7781%2011.2462%2017.0243%2014.0096%2017.0243ZM14.0096%2015.885C11.872%2015.885%2010.1393%2014.1523%2010.1393%2012.0147C10.1393%209.87707%2011.872%208.14348%2014.0096%208.14348C16.1472%208.14348%2017.8808%209.87707%2017.8808%2012.0147C17.8808%2014.1523%2016.1472%2015.885%2014.0096%2015.885Z%22%20fill%3D%22%239aa1a9%22%2F%3E%3Cpath%20d%3D%22M2%2011.35C1.64101%2011.35%201.35%2011.641%201.35%2012C1.35%2012.359%201.64101%2012.65%202%2012.65L2%2012L2%2011.35ZM2%2012L2%2012.65L10%2012.65L10%2012L10%2011.35L2%2011.35L2%2012Z%22%20fill%3D%22%239aa1a9%22%2F%3E%3C%2Fsvg%3E");
+  
+}
+
+
+.shin-ai-edit-modal .shin-ai-edit-desc { color: var(--text-muted); font-size: var(--font-ui-smaller); margin-bottom: 10px; }
+.shin-ai-edit-modal .shin-ai-edit-box {
+  user-select: text; -webkit-user-select: text;      
+  white-space: pre-wrap; word-break: break-all;
+  background: var(--background-secondary); border: 1px solid var(--background-modifier-border);
+  border-radius: 8px; padding: 10px 12px; font-size: var(--font-ui-smaller); margin: 0 0 12px;
+}
+.shin-ai-edit-modal .shin-ai-edit-btns { display: flex; justify-content: flex-end; }
