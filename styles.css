@@ -18,7 +18,8 @@
   --shin-file-badge-color: var(--text-faint);     
 
   
-  --shin-badge-icon-size: 22px;                   
+  --shin-badge-icon-size: 19px;                   
+  --shin-badge-icon-box-height: 16px;             
   --shin-badge-icon-opacity: .3;                  
   --shin-badge-icon-opacity-hover: 0.6;           
   --shin-badge-icon-offset-x: 0px;               
@@ -37,8 +38,8 @@
   --shin-settings-row-pad-x: 20px;   
   --shin-settings-group-gap: 24px;   
   --shin-settings-heading-gap: 16px; 
-  --shin-morepanel-row-pad-y: 12px;  
-  --shin-addpanel-row-pad-y: 12px;   
+  --shin-morepanel-row-pad-y: 20px;  
+  --shin-addpanel-row-pad-y: 16px;   
   --shin-uipage-desc-gap: 16px;       
 }
 
@@ -85,6 +86,8 @@
   height: 100%;
   border: 0;
   display: block;
+  
+  background: var(--background-primary);
 }
 
 
@@ -495,3 +498,7 @@ body.theme-dark {
   border-radius: 8px; padding: 10px 12px; font-size: var(--font-ui-smaller); margin: 0 0 12px;
 }
 .shin-ai-edit-modal .shin-ai-edit-btns { display: flex; justify-content: flex-end; }
+
+
+.shin-palette-modal .setting-item { align-items: center; }
+.shin-palette-modal .modal-title { margin-bottom: var(--size-4-3, 12px); }
