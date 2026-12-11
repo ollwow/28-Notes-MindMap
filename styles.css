@@ -32,7 +32,8 @@ body.shin-mm-fullscreen #shin-mm-side { display: flex; }
 
 #shin-mm-nav { display: flex; align-items: center; }
 
-#shin-mm-nav .clickable-icon, #shin-mm-fs { color: var(--text-normal); }
+#shin-mm-nav .clickable-icon, #shin-mm-fs { color: var(--icon-color, var(--text-muted)); }
+#shin-mm-nav .clickable-icon:hover, #shin-mm-fs:hover { color: var(--icon-color-hover, var(--text-muted)); }
 #shin-mm-nav .shin-mm-na { opacity: .3; cursor: default; }
 #shin-mm-nav .shin-mm-na:hover { background-color: transparent; }
 
@@ -63,11 +64,20 @@ body.shin-mm-fullscreen #shin-mm-side { display: flex; }
 }
 
 
+
+
+:root {
+  --shin-mm-crumb-bar-h: 14px;     
+  --shin-mm-crumb-bar-gap: 4px;    
+  --shin-mm-crumb-drill-dim: .55;  
+}
 #shin-mm-crumb {
   display: flex; align-items: center; gap: var(--shin-mm-crumb-gap, 0px);
   
   
   flex: 1 1 auto; min-width: 0;
+  
+  margin-right: var(--shin-mm-crumb-tail, -8px);
   overflow: hidden; white-space: nowrap;
   font-size: var(--shin-mm-crumb-fs, 13px); color: var(--text-muted);
 }
@@ -83,6 +93,48 @@ body.shin-mm-fullscreen #shin-mm-side { display: flex; }
 #shin-mm-crumb a:hover { background-color: var(--background-modifier-hover); color: var(--text-normal); }
 
 #shin-mm-crumb .sep { padding: 2px 1px; color: var(--text-faint); flex: none; }
+
+
+#shin-mm-crumb .c-folders {
+  display: inline-flex; align-items: center; flex: 0 0 auto;
+  overflow: hidden;   
+  transition: max-width 150ms ease, opacity 150ms ease;
+}
+
+#shin-mm-crumb .c-folders.is-empty { display: none; }
+
+
+#shin-mm-crumb .c-bar {
+  flex: 0 0 auto; align-self: center;
+  width: 1px;
+  height: var(--shin-mm-crumb-bar-h, 14px);
+  margin: 0 var(--shin-mm-crumb-bar-gap, 4px);
+  
+  background: var(--text-faint);
+  border-radius: 1px;
+}
+
+
+#shin-mm-crumb .c-node.is-drill { opacity: var(--shin-mm-crumb-drill-dim, .55); }
+#shin-mm-crumb .c-node.is-drill:hover { opacity: 1; }
+
+
+#shin-mm-crumb .c-seg.is-editing {
+  outline: none;
+  cursor: text;
+  min-width: 32px;
+  white-space: pre;   
+  overflow: visible;
+  
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;         
+}
+
+#shin-mm-crumb.is-renaming .c-bar,
+#shin-mm-crumb.is-renaming > .sep,
+#shin-mm-crumb.is-renaming .c-node:not(.is-editing),
+#shin-mm-crumb.is-renaming .c-file:not(.is-editing) { display: none; }
 
 
 body.shin-mm-is-mac.shin-mm-fullscreen:not(.shin-mm-fullscreen-native) .workspace-leaf-content[data-type="28notes-mindmap"] .view-header {
@@ -130,18 +182,18 @@ body.shin-mm-fullscreen .workspace-leaf-content[data-type="28notes-mindmap"] { p
 
 
 body {
-  --shin-mm-tip-gap: 2px;
-  --shin-mm-tip-arrow: 5px;
+  --shin-mm-tip-gap: var(--tip-gap);
+  --shin-mm-tip-arrow: var(--tip-arrow);
   
   --shin-mm-tip-gap-menu: 6px;
 }
 .shin-mm-tip {
   position: fixed; z-index: 9999;
-  background: #1f2329; color: #f5f5f5;   
-  font-size: 12px; line-height: 1.4;
-  padding: 4px 8px; border-radius: 6px;
+  background: var(--tip-bg); color: var(--tip-fg);
+  font-size: var(--tip-font); line-height: var(--tip-lh);
+  padding: var(--tip-pad); border-radius: var(--tip-radius);
   max-width: 340px; white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  box-shadow: var(--tip-shadow);
   pointer-events: none;
 }
 
@@ -155,17 +207,17 @@ body {
 
 .shin-mm-tip[data-side="bottom"]::before {
   left: var(--shin-mm-tip-arrow-left, 50%); transform: translateX(-50%); bottom: 100%;
-  border-bottom-color: #1f2329;
+  border-bottom-color: var(--tip-bg);
 }
 
 .shin-mm-tip[data-side="right"]::before {
   right: 100%; top: var(--shin-mm-tip-arrow-top, 50%); transform: translateY(-50%);
-  border-top-color: transparent; border-right-color: #1f2329; border-bottom-color: transparent; border-left-color: transparent;
+  border-top-color: transparent; border-right-color: var(--tip-bg); border-bottom-color: transparent; border-left-color: transparent;
 }
 
 .shin-mm-tip[data-side="left"]::before {
   left: 100%; top: var(--shin-mm-tip-arrow-top, 50%); transform: translateY(-50%);
-  border-top-color: transparent; border-right-color: transparent; border-bottom-color: transparent; border-left-color: #1f2329;
+  border-top-color: transparent; border-right-color: transparent; border-bottom-color: transparent; border-left-color: var(--tip-bg);
 }
 
 
@@ -333,10 +385,10 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 
 .shin-drop-out-hint {
   position: fixed; z-index: 9999; display: none; pointer-events: none;
-  padding: var(--tip-pad, 5px 10px); border-radius: 6px;
-  font-size: var(--tip-font, 12px); line-height: 1.3; white-space: nowrap;
-  background: #1f2329; color: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .28);
+  padding: var(--tip-pad); border-radius: var(--tip-radius);
+  font-size: var(--tip-font); line-height: var(--tip-lh); white-space: nowrap;
+  background: var(--tip-bg); color: var(--tip-fg);
+  box-shadow: var(--tip-shadow);
 }
 .shin-drop-out-hint.show { display: block; }
 
@@ -360,10 +412,16 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 
 :root {
   
-  --tip-gap: 2px;
-  --tip-arrow: 5px;
-  --tip-font: 12px;
-  --tip-pad: 5px 10px;
+  --tip-bg: #1f2329;                         
+  --tip-fg: #fff;                            
+  --tip-font: 12px;                         
+  --tip-pad: 5px 10px;                      
+  --tip-lh: 1.3;                            
+  --tip-radius: 6px;                        
+  --tip-shadow: 0 2px 8px rgba(0,0,0,.25);  
+  --tip-gap: 2px;                           
+  --tip-arrow: 5px;                         
+  
   
   --shin-foldbar-num-y: 0px;
   --shin-foldbar-more-y: -1.5px;
@@ -393,16 +451,16 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .status-bar .shin-foldbar-btn[data-tip]::after {
   content: attr(data-tip);
   position: absolute; bottom: calc(100% + var(--tip-gap, 2px) + var(--tip-arrow, 5px) + var(--tip-inset, 0px)); right: -6px; z-index: 200;
-  background: #1f2329; color: #fff; font-size: var(--tip-font, 12px); line-height: 1.5; font-weight: 400;
-  padding: var(--tip-pad, 5px 10px); border-radius: 6px; white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  background: var(--tip-bg); color: var(--tip-fg); font-size: var(--tip-font); line-height: var(--tip-lh); font-weight: 400;
+  padding: var(--tip-pad); border-radius: var(--tip-radius); white-space: nowrap;
+  box-shadow: var(--tip-shadow);
   opacity: 0; pointer-events: none; transform: translateY(3px);
   transition: opacity .12s ease, transform .12s ease;
 }
 
 .status-bar .shin-foldbar-btn[data-tip]::before {
   content: ""; position: absolute; bottom: calc(100% + var(--tip-gap, 2px) + var(--tip-inset, 0px)); right: 0; z-index: 200;
-  border: var(--tip-arrow, 5px) solid transparent; border-top-color: #1f2329; border-bottom: 0;
+  border: var(--tip-arrow, 5px) solid transparent; border-top-color: var(--tip-bg); border-bottom: 0;
   opacity: 0; pointer-events: none; transform: translateY(3px);
   transition: opacity .12s ease, transform .12s ease;
 }
@@ -416,7 +474,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 }
 .status-bar .shin-foldbar-pop .shin-foldbar-btn[data-tip]::before {
   bottom: auto; right: calc(100% + var(--tip-gap, 2px) + var(--tip-inset, 0px)); left: auto; top: 50%;
-  border: var(--tip-arrow, 5px) solid transparent; border-left-color: #1f2329; border-right: 0;
+  border: var(--tip-arrow, 5px) solid transparent; border-left-color: var(--tip-bg); border-right: 0;
   transform: translateY(-50%) translateX(3px);
 }
 .status-bar .shin-foldbar-pop .shin-foldbar-btn[data-tip]:hover::after {
@@ -738,7 +796,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .shin-hist-rules {
   padding: 6px 8px 6px var(--shin-hist-rules-pl, 8px);
   margin: 0 2px 8px var(--shin-hist-rules-ml, 2px);
-  font-size: var(--font-ui-smaller); color: var(--text-muted); line-height: 1.6;
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-muted); line-height: 1.6;
   background: var(--background-secondary);
   border-radius: var(--radius-s);
 }
@@ -754,10 +812,10 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 
 .shin-hist-line {
   min-width: 0; flex: 1 1 auto;
-  font-size: var(--font-ui-smaller); color: var(--text-muted);
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-muted);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.shin-hist-empty { padding: 14px 2px; font-size: var(--font-ui-smaller); color: var(--text-muted); line-height: 1.6; }
+.shin-hist-empty { padding: 14px 2px; font-size: var(--shin-panel-fs, 13px); color: var(--text-muted); line-height: 1.6; }
 
 
 .shin-hist-input { width: 100%; }
@@ -898,7 +956,9 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 }
 
 .workspace-leaf-content.shin-mm-panel {
-  --shin-doc-ptitle-fs: 11px;             
+  
+  --shin-panel-fs: 13px;
+  --shin-doc-ptitle-fs: 12px;             
   --shin-doc-ptitle-color: #000000;       
   --shin-doc-ptitle-color-a: 0.4;           
   --shin-doc-ptitle-mt: 4px;              
@@ -967,7 +1027,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 
 .workspace-leaf-content.shin-mm-panel .shin-doc-learn {
   display: block; width: 100%; height: auto; margin: 0 0 8px; padding: 2px 2px;
-  font-size: var(--font-ui-smaller); color: var(--text-faint); text-align: left;
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-faint); text-align: left;
   background: transparent; border: none; box-shadow: none; cursor: pointer;
   white-space: normal; overflow-wrap: anywhere; line-height: 1.5;
 }
@@ -987,7 +1047,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 
 .workspace-leaf-content.shin-mm-panel .shin-doc-panel-title {
   margin: var(--shin-doc-ptitle-mt, 0px) var(--shin-doc-ptitle-mr, 2px) var(--shin-doc-ptitle-mb, 6px) var(--shin-doc-ptitle-ml, 2px);
-  font-size: var(--shin-doc-ptitle-fs, 11px);
+  font-size: var(--shin-doc-ptitle-fs, 12px);
   color: color-mix(in srgb, var(--shin-doc-ptitle-color, #000000) calc(var(--shin-doc-ptitle-color-a, 1) * 100%), transparent);
   line-height: 1.5;
 }
@@ -1001,7 +1061,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 
 .shin-doc-viewbtn {
   flex: 0 0 auto; padding: 2px 8px;
-  font-size: var(--font-ui-smaller); color: var(--text-muted);
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-muted);
   border-radius: var(--radius-s); cursor: pointer;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
@@ -1084,7 +1144,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .shin-doc-tri.is-collapsed { color: var(--collapse-icon-color-collapsed, var(--text-accent)); }
 .shin-doc-grp-name {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: var(--font-ui-smaller); color: var(--text-normal);
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-normal);
 }
 .shin-doc-grp-name.is-link { cursor: pointer; }
 .shin-doc-grp-name.is-link:hover { color: var(--text-accent); }
@@ -1093,7 +1153,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
   flex: 0 0 22px; margin-inline-start: auto;
   
   margin-inline-end: var(--shin-doc-grp-count-shift, 0px);
-  text-align: center; font-size: var(--font-ui-smaller); color: var(--text-faint);
+  text-align: center; font-size: var(--shin-panel-fs, 13px); color: var(--text-faint);
 }
 .shin-doc-sub { display: flex; align-items: center; gap: 5px; padding: 3px 4px 3px 22px; border-radius: var(--radius-s); }
 .shin-doc-sub:hover { background: var(--background-modifier-hover); }
@@ -1137,14 +1197,14 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .shin-doc-sub-acts { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .shin-doc-sub-name {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: var(--font-ui-smaller); color: var(--text-muted); cursor: pointer;
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-muted); cursor: pointer;
 }
 .shin-doc-sub-name:hover { color: var(--text-accent); }
 
 .shin-prop-row {
   display: flex; align-items: center; gap: 3px;
   padding: 3px 4px 3px 22px; border-radius: var(--radius-s);
-  font-size: var(--font-ui-smaller); color: var(--text-muted);
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-muted);
   min-width: 0;
 }
 .shin-prop-dot { color: var(--text-faint); flex: 0 0 auto; }
@@ -1175,7 +1235,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .shin-doc-sub.is-note { cursor: default; }
 .shin-doc-sub.is-note:hover { background: transparent; }
 .shin-doc-note {
-  min-width: 0; font-size: var(--font-ui-smaller); color: var(--text-muted);
+  min-width: 0; font-size: var(--shin-panel-fs, 13px); color: var(--text-muted);
   line-height: 1.5; overflow-wrap: anywhere;
 }
 
@@ -1191,23 +1251,23 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .shin-doc-opts { padding: 0 2px 8px; }
 .shin-doc-opts.hidden { display: none; }
 .shin-doc-optrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.shin-doc-optlabel { display: inline-flex; align-items: center; gap: 5px; font-size: var(--font-ui-smaller); color: var(--text-muted); cursor: pointer; }
+.shin-doc-optlabel { display: inline-flex; align-items: center; gap: 5px; font-size: var(--shin-panel-fs, 13px); color: var(--text-muted); cursor: pointer; }
 .shin-doc-check { margin: 0; }
 
 .shin-doc-help-btn {
   flex: 0 0 auto; padding: 1px 4px;
-  font-size: var(--font-ui-smaller); color: var(--text-faint);
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-faint);
   background: transparent; border: none; box-shadow: none; cursor: pointer;
 }
 .shin-doc-help-btn:hover { color: var(--text-muted); }
 .shin-doc-help-btn:active { background: var(--background-modifier-hover); }
 .shin-doc-help {
   margin-top: 6px; padding: 6px 8px;
-  font-size: var(--font-ui-smaller); color: var(--text-muted); line-height: 1.6;
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-muted); line-height: 1.6;
   background: var(--background-secondary); border-radius: var(--radius-s);
 }
 .shin-doc-help.hidden { display: none; }
-.shin-doc-empty { padding: 14px 2px; font-size: var(--font-ui-smaller); color: var(--text-muted); line-height: 1.6; }
+.shin-doc-empty { padding: 14px 2px; font-size: var(--shin-panel-fs, 13px); color: var(--text-muted); line-height: 1.6; }
 
 .shin-doc-item {
   display: grid; grid-template-columns: 1fr auto; align-items: center;
@@ -1219,7 +1279,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .shin-doc-name {
   grid-column: 1; grid-row: 1; min-width: 0; cursor: pointer;
   display: flex; align-items: center; gap: 5px;
-  font-size: var(--font-ui-smaller); color: var(--text-normal);
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-normal);
 }
 .shin-doc-name:hover { color: var(--text-accent); }
 
@@ -1269,7 +1329,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .shin-doc-locatebtn { width: auto; height: 20px; padding: 0 4px 0 2px; gap: 2px; display: inline-flex; align-items: center; justify-content: center; opacity: 0; }
 .shin-doc-item:hover .shin-doc-locatebtn { opacity: 1; }
 .shin-doc-locatebtn .svg-icon { width: 15px; height: 15px; flex: 0 0 auto; margin-right: 0; }
-.shin-doc-locate-n { flex: 0 0 auto; font-size: var(--font-ui-smaller); line-height: 1; color: inherit; }
+.shin-doc-locate-n { flex: 0 0 auto; font-size: var(--shin-panel-fs, 13px); line-height: 1; color: inherit; }
 
 .shin-doc-mgr {
   display: flex; align-items: center; gap: 5px;
@@ -1281,7 +1341,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
 .shin-doc-mgr-name {
   flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   
-  font-size: var(--font-ui-smaller); color: var(--text-muted); cursor: var(--cursor, pointer);
+  font-size: var(--shin-panel-fs, 13px); color: var(--text-muted); cursor: var(--cursor, pointer);
 }
 .shin-doc-mgr-name:hover { color: var(--text-accent); }
 
@@ -1315,7 +1375,7 @@ h3.nm-debug-toggle-host { display: flex; align-items: center; justify-content: s
   color: var(--text-normal); background: var(--background-modifier-border);
 }
 .workspace-leaf-content.shin-mm-panel .shin-doc-btn.shin-doc-clearfilter .svg-icon { width: 13px; height: 13px; }
-.shin-doc-clearfilter-txt { font-size: var(--font-ui-smaller); white-space: nowrap; }
+.shin-doc-clearfilter-txt { font-size: var(--shin-panel-fs, 13px); white-space: nowrap; }
 
 
 :root {
