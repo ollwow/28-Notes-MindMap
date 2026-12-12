@@ -7,7 +7,7 @@
 - 设计理念源自「[inl Notes](https://space.bilibili.com/481595180)」，可一键聚焦重点 / 隐藏非重点。
 - 简洁，优雅，易用。
 
-<img alt="banner" src="https://github.com/user-attachments/assets/23a08e2f-7ae2-4677-ba5a-1b2d71f63123" />
+<img alt="banner" src="https://github.com/user-attachments/assets/7ab3ba8d-db78-4db2-b05b-89e147a25cf3" />
 
 ---
 <br>
@@ -259,7 +259,7 @@ himap 设计了大量的创新模式，以解决这个问题：
 - Design inspired by "[inl Notes](https://space.bilibili.com/481595180)", with one-click focus on key points / hiding of non-essentials.
 - Simple, elegant, and easy to use.
 
-<img alt="banner" src="https://github.com/user-attachments/assets/23a08e2f-7ae2-4677-ba5a-1b2d71f63123" />
+<img alt="banner" src="https://github.com/user-attachments/assets/7ab3ba8d-db78-4db2-b05b-89e147a25cf3" />
 
 ---
 
