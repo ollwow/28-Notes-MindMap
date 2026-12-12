@@ -43,6 +43,14 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           git tag -l --format='%(contents)' "$TAG" > release-notes.md
-          gh release create "$TAG" main.js manifest.json styles.css \
-            --title "$TAG" \
-            --notes-file release-notes.md
+          # 幂等（2026-12-12 第二次手术）：Release 已存在则跳过创建——重推旧 tag 只为刷新
+          # attestation（附件已另行换好），不能让 gh release create 报 already exists 把 run 弄红。
+          # 用 API 按 tag 查（含 draft）：gh release view 看不见 draft，删 tag 转 draft 后重推
+          # 会误判不存在而重复建 Release（2026-12-12 实踩 31 个重复）。
+          if gh api "repos/${{ github.repository }}/releases/tags/$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skip create (attestation refreshed above)."
+          else
+            gh release create "$TAG" main.js manifest.json styles.css \
+              --title "$TAG" \
+              --notes-file release-notes.md
+          fi
