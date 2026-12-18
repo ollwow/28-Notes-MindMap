@@ -360,6 +360,7 @@ body {
   --shin-settings-heading-gap: 16px; 
   
   --shin-adv-group-gap: 29px;        
+  --shin-ui-group-gap: 30px;         
   
   --shin-addpanel-row-pad-y: 16px;   
   --shin-uipage-desc-gap: 16px;       
@@ -440,7 +441,7 @@ body {
 
 .setting-group.shin-adv-group + .setting-group.shin-adv-group { margin-top: var(--shin-adv-group-gap); }
 
-
+.setting-group.shin-adv-group.shin-ui-group { margin-top: var(--shin-ui-group-gap); }
 .shin-settings .setting-group .setting-item-heading { margin-bottom: var(--shin-settings-heading-gap); }
 
 
@@ -642,9 +643,9 @@ h3.nm-debug-toggle-host .nm-exp-icons { display: flex; align-items: center; gap:
   --shin-tab-icon-mindmap-size: 22px;            
   --shin-tab-icon-mindmap-color: var(--text-muted); 
   --shin-tab-icon-mindmap-opacity: 0.8;            
-  --shin-tab-icon-bookmark-size: 14px;           
+  --shin-tab-icon-bookmark-size: 18px;           
   --shin-tab-icon-bookmark-color: var(--text-muted); 
-  --shin-tab-icon-bookmark-opacity: 0.5;           
+  --shin-tab-icon-bookmark-opacity: 0.8;           
 
   
   --shin-panel-tab-ico-size: 20px;
@@ -669,6 +670,19 @@ h3.nm-debug-toggle-host .nm-exp-icons { display: flex; align-items: center; gap:
   color: var(--shin-tab-icon-bookmark-color);
   font-size: var(--shin-tab-icon-bookmark-size);
   font-weight: 600;
+  opacity: var(--shin-tab-icon-bookmark-opacity);
+}
+
+.workspace-tab-header[data-type="28notes-mindmap"] .workspace-tab-header-inner-icon svg.shin-mindmap {
+  width: var(--shin-tab-icon-mindmap-size); height: var(--shin-tab-icon-mindmap-size);
+  display: block;
+  color: var(--shin-tab-icon-mindmap-color);
+  opacity: var(--shin-tab-icon-mindmap-opacity);
+}
+.workspace-tab-header[data-type="28notes-mindmap"] .workspace-tab-header-inner-icon svg.lucide-arrow-up-right {
+  width: var(--shin-tab-icon-bookmark-size); height: var(--shin-tab-icon-bookmark-size);
+  display: block;
+  color: var(--shin-tab-icon-bookmark-color);
   opacity: var(--shin-tab-icon-bookmark-opacity);
 }
 
@@ -1076,6 +1090,19 @@ body {
   --shin-lib-mt: var(--shin-search-mt, 6px);
 
   
+  --shin-disc-mt: var(--shin-search-mt, 6px);
+  --shin-hist-mt: var(--shin-search-mt, 6px);
+
+  
+  --shin-disc-row-py: 9px;
+  
+  --shin-disc-ico-size: 16px;
+  
+  --shin-disc-ico-o: 0.7;
+  
+  --shin-disc-ico-gap: 8px;
+
+  
 
   
   --shin-doc-blk-title-fs: 11px;          
@@ -1090,6 +1117,8 @@ body {
 .workspace-leaf-content.shin-mm-panel {
   
   --shin-panel-fs: 13px;
+  
+  --shin-prop-k-fs: 12px;
   --shin-doc-ptitle-fs: 13px;             
   --shin-doc-ptitle-color: #000000;       
   --shin-doc-ptitle-color-a: 0.4;           
@@ -1337,6 +1366,34 @@ body {
 .shin-doc-list.is-props > :first-child { margin-top: var(--shin-props-mt, 0px); }
 .shin-doc-list.is-lib > :first-child { margin-top: var(--shin-lib-mt, 0px); }
 
+.shin-doc-list.is-disc > :first-child { margin-top: var(--shin-disc-mt, 0px); }
+.shin-doc-list.is-hist > :first-child { margin-top: var(--shin-hist-mt, 0px); }
+
+
+.shin-disc-row {
+  display: flex; align-items: center;
+  
+  gap: 0;
+  
+  padding: var(--shin-disc-row-py, 9px) 6px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  font-size: var(--shin-panel-fs, 13px);
+  color: var(--text-normal);
+}
+.shin-disc-row + .shin-disc-row { border-top: 1px solid var(--background-modifier-border); }
+.shin-disc-row:hover { background: var(--background-modifier-hover); }
+.shin-disc-ico {
+  flex: 0 0 auto; display: flex; align-items: center; color: var(--text-muted);
+  
+  opacity: var(--shin-disc-ico-o, 1);
+  margin-right: var(--shin-disc-ico-gap, 10px);
+}
+.shin-disc-ico .svg-icon { width: var(--shin-disc-ico-size, 16px); height: var(--shin-disc-ico-size, 16px); margin: 0; }
+.shin-disc-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shin-disc-arrow { flex: 0 0 auto; display: flex; align-items: center; color: var(--text-faint); margin-left: 10px; }
+.shin-disc-arrow .svg-icon { width: 15px; height: 15px; margin: 0; }
+
 
 .shin-search-flat .shin-doc-sub {
   padding-left: calc(22px + var(--shin-search-px, 0px));
@@ -1370,13 +1427,16 @@ body {
 .shin-doc-sub-name:hover { color: var(--text-accent); }
 
 .shin-prop-row {
-  display: flex; align-items: center; gap: 3px;
-  padding: 3px 4px 3px 22px; border-radius: var(--radius-s);
+  display: flex; align-items: center; gap: 4px;
+  
+  padding: 3px 4px 3px 0; border-radius: var(--radius-s);
   font-size: var(--shin-panel-fs, 13px); color: var(--text-muted);
   min-width: 0;
 }
-.shin-prop-dot { color: var(--text-faint); flex: 0 0 auto; }
-.shin-prop-k { flex: 0 0 auto; color: var(--text-faint); }
+
+.shin-prop-dot { color: var(--text-faint); flex: 0 0 auto; width: 18px; text-align: center; }
+
+.shin-prop-k { flex: 0 0 auto; color: var(--text-muted); font-size: var(--shin-prop-k-fs, 12px); }
 .shin-prop-hit {
   display: inline-flex; align-items: center; gap: 4px;
   min-width: 0; cursor: var(--cursor, pointer);
@@ -1759,8 +1819,7 @@ body.shin-mm-fs-noanim *::after {
 
 
 
-.setting-group.shin-appreciation-isolated,
-.setting-group.shin-exp-warn-isolated {   
+.setting-group.shin-appreciation-isolated {
   --setting-items-background: transparent;  
   --setting-items-padding-x: 0;
   --setting-items-padding-y: 0;
@@ -1769,8 +1828,7 @@ body.shin-mm-fs-noanim *::after {
   --setting-items-border-width: 0;
 }
 
-.setting-group.shin-appreciation-isolated > .setting-items,
-.setting-group.shin-exp-warn-isolated > .setting-items {
+.setting-group.shin-appreciation-isolated > .setting-items {
   background-color: transparent;
   border: none;
   border-radius: 0;
@@ -1830,16 +1888,6 @@ body.shin-mm-fs-noanim *::after {
 .nm-footer-sig { cursor: pointer; }
 
 .nm-footer-sig:hover { color: var(--shin-appreciation-sig-hover, #966374); }
-
-
-.nm-exp-warn {
-  font-size: var(--nm-footer-fs, 12px);
-  font-weight: var(--nm-footer-fw, 400);
-  color: var(--text-faint);
-  
-  margin-top: var(--nm-exp-warn-mt, -10px);
-  padding: 0 var(--shin-settings-row-pad-x, 20px);
-}
 
 .shin-appreciation-link {
   display: block;
@@ -2359,6 +2407,8 @@ body.shin-mm-fs-noanim *::after {
 }
 
 .setting-group.shin-ai-group + .setting-group.shin-ai-group { margin-top: var(--shin-adv-group-gap); }
+
+.setting-group.shin-ai-group.shin-ai-first { margin-top: var(--shin-ui-group-gap); }
 
 .setting-group.shin-ai-group .setting-item,
 .setting-group.shin-ai-group .setting-item-control { align-items: center; }
